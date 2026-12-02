@@ -34,6 +34,7 @@ const securityHeaders = [
 // still exist in src/app; remove a line here to bring one back.
 const foldedIntoFrontPage = [
   { source: "/ai-receptionist", destination: "/" },
+  { source: "/about", destination: "/" },
   { source: "/pricing", destination: "/#pricing" },
   { source: "/workflow-automation", destination: "/#automations" },
   { source: "/ai-agents", destination: "/#automations" },

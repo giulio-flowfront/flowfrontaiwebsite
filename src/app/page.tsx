@@ -1,6 +1,5 @@
 import { Hero } from "@/components/front/Hero";
 import {
-  AutomationStrip,
   DemoBand,
   HowItWorks,
   HubSection,
@@ -18,7 +17,6 @@ export default function Home() {
         <HubSection />
         <WhoItsFor />
         <Pricing />
-        <AutomationStrip />
       </main>
       <DemoBand />
       <SiteFooter />

@@ -1,4 +1,40 @@
+import type { ReactNode } from "react";
 import { AUTOMATION_HREF, CONTACT_EMAIL, DEMO_HREF } from "@/lib/site";
+
+/**
+ * One band of the front page. The navy rail on the left carries the label and title;
+ * the content sits beside it on white. On a phone the rail becomes the section's header.
+ */
+function Row({
+  id,
+  label,
+  title,
+  rail,
+  children,
+}: {
+  id: string;
+  label: string;
+  title: string;
+  rail?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className="fp-row" aria-labelledby={`${id}-title`}>
+      <div className="fp-row-rail">
+        <div className="fp-row-head">
+          <p className="fp-label">{label}</p>
+          <h2 id={`${id}-title`} className="fp-h2">
+            {title}
+          </h2>
+          {rail}
+        </div>
+      </div>
+      <div className="fp-row-main">
+        <div className="fp-row-inner">{children}</div>
+      </div>
+    </section>
+  );
+}
 
 function Check() {
   return (
@@ -18,40 +54,34 @@ function Check() {
   );
 }
 
+const steps = [
+  {
+    title: "The receptionist picks up",
+    body: "An AI receptionist built for your business answers in your office's name, day or night, weekends and holidays. It knows your services, your hours and how you want calls handled.",
+  },
+  {
+    title: "The call is written up",
+    body: "The caller's name, callback number and what they need, with a short summary, the recording and the full transcript. Each call is filed under the categories your office uses.",
+  },
+  {
+    title: "Your staff close it out",
+    body: "The call lands in your inbox. One tap records what happened next: called back, booked, left a voicemail. The hub stamps who did it and when.",
+  },
+] as const;
+
 export function HowItWorks() {
   return (
-    <section id="how" className="fp-section" aria-labelledby="how-title">
-      <p className="fp-label">How it works</p>
-      <h2 id="how-title" className="fp-h2">
-        What happens when your phone rings
-      </h2>
-      <ol className="fp-steps">
-        <li className="fp-step">
-          <span className="fp-step-num">1</span>
-          <h3 className="fp-h3">The receptionist picks up</h3>
-          <p className="fp-body">
-            An AI receptionist built for your business answers in your office&apos;s name, day or night,
-            weekends and holidays. It knows your services, your hours and how you want calls handled.
-          </p>
-        </li>
-        <li className="fp-step">
-          <span className="fp-step-num">2</span>
-          <h3 className="fp-h3">The call is written up</h3>
-          <p className="fp-body">
-            The caller&apos;s name, callback number and what they need, with a short summary, the recording
-            and the full transcript. Each call is filed under the categories your office uses.
-          </p>
-        </li>
-        <li className="fp-step">
-          <span className="fp-step-num">3</span>
-          <h3 className="fp-h3">Your staff close it out</h3>
-          <p className="fp-body">
-            The call lands in your inbox. One tap records what happened next: called back, booked, left a
-            voicemail. The hub stamps who did it and when.
-          </p>
-        </li>
+    <Row id="how" label="How it works" title="What happens when your phone rings">
+      <ol className="fp-ledger">
+        {steps.map((step, i) => (
+          <li key={step.title} className="fp-step">
+            <span className="fp-step-num">{i + 1}</span>
+            <h3 className="fp-h3">{step.title}</h3>
+            <p className="fp-body">{step.body}</p>
+          </li>
+        ))}
       </ol>
-    </section>
+    </Row>
   );
 }
 
@@ -80,38 +110,32 @@ const hubPoints = [
 
 export function HubSection() {
   return (
-    <section id="hub" className="fp-section" aria-labelledby="hub-title">
-      <p className="fp-label">The hub</p>
-      <div className="fp-split">
-        <div className="fp-split-lead">
-          <h2 id="hub-title" className="fp-h2">
-            One inbox. No spreadsheet to break.
-          </h2>
-          <p className="fp-body">
-            A call log kept in a shared spreadsheet stops working the day someone renames a tab. The hub is
-            built so that cannot happen.
-          </p>
-        </div>
-        <dl className="fp-ledger">
-          {hubPoints.map((point) => (
-            <div key={point.title} className="fp-ledger-row">
-              <dt>{point.title}</dt>
-              <dd>{point.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
+    <Row
+      id="hub"
+      label="The hub"
+      title="One inbox. No spreadsheet to break."
+      rail={
+        <p className="fp-body">
+          A call log kept in a shared spreadsheet stops working the day someone renames a tab. The hub is
+          built so that cannot happen.
+        </p>
+      }
+    >
+      <dl className="fp-ledger">
+        {hubPoints.map((point) => (
+          <div key={point.title} className="fp-ledger-row">
+            <dt>{point.title}</dt>
+            <dd>{point.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </Row>
   );
 }
 
 export function WhoItsFor() {
   return (
-    <section className="fp-section" aria-labelledby="who-title">
-      <p className="fp-label">Who it is for</p>
-      <h2 id="who-title" className="fp-h2">
-        Set up around the calls your office gets
-      </h2>
+    <Row id="who" label="Who it is for" title="Set up around the calls your office gets">
       <div className="fp-cards">
         <div className="fp-card">
           <h3 className="fp-h3">Clinics</h3>
@@ -140,7 +164,7 @@ export function WhoItsFor() {
           </ul>
         </div>
       </div>
-    </section>
+    </Row>
   );
 }
 
@@ -153,13 +177,12 @@ const included = [
 
 export function Pricing() {
   return (
-    <section id="pricing" className="fp-section" aria-labelledby="pricing-title">
-      <p className="fp-label">Pricing</p>
-      <div className="fp-split">
-        <div className="fp-split-lead">
-          <h2 id="pricing-title" className="fp-h2">
-            One plan. Everything included.
-          </h2>
+    <Row
+      id="pricing"
+      label="Pricing"
+      title="One plan. Everything included."
+      rail={
+        <>
           <p className="fp-price">
             <strong>$400</strong>
             <span>per month</span>
@@ -168,28 +191,23 @@ export function Pricing() {
             plus <strong>$500</strong> one-time setup
           </p>
           <p className="fp-referral">Referred by a current client? The $500 setup fee is waived.</p>
-          <a href="#demo" className="fp-btn fp-btn-blue">
+          <a href="#demo" className="fp-btn fp-btn-white">
             Book a demo
           </a>
-        </div>
-        <ul className="fp-ledger fp-included">
-          {included.map((item) => (
-            <li key={item}>
-              <Check />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+        </>
+      }
+    >
+      <ul className="fp-ledger fp-included">
+        {included.map((item) => (
+          <li key={item}>
+            <Check />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
 
-/** The only mention of custom automation work on the site. Keep it small. */
-export function AutomationStrip() {
-  return (
-    <section id="automations" className="fp-section fp-section-strip" aria-label="Custom automations">
-      <div className="fp-strip">
+      {/* The only mention of custom automation work on the site. Keep it small. */}
+      <aside id="automations" className="fp-strip" aria-label="Custom automations">
         <p>
           <strong>Need something else automated?</strong> We still build custom automations. Answer three
           questions and we will tell you if it is a fit.
@@ -197,28 +215,27 @@ export function AutomationStrip() {
         <a href={AUTOMATION_HREF} className="fp-btn fp-btn-outline fp-btn-sm">
           Answer 3 questions
         </a>
-      </div>
-    </section>
+      </aside>
+    </Row>
   );
 }
 
+/** Where the rail opens out to the full width of the page. */
 export function DemoBand() {
   return (
     <section id="demo" className="fp-band" aria-labelledby="demo-title">
-      <div className="fp-band-inner">
-        <div className="fp-band-copy">
-          <h2 id="demo-title">See it take a call for your office.</h2>
-          <p>
-            Book a demo and we will walk you through the receptionist and the hub, using calls like the
-            ones you get.
-          </p>
-        </div>
-        <div className="fp-band-action">
-          <a href={DEMO_HREF} className="fp-btn fp-btn-white fp-btn-lg">
-            Book a demo
-          </a>
-          <span>Opens an email to {CONTACT_EMAIL}</span>
-        </div>
+      <div className="fp-band-copy">
+        <h2 id="demo-title">See it take a call for your office.</h2>
+      </div>
+      <div className="fp-band-action">
+        <p>
+          Book a demo and we will walk you through the receptionist and the hub, using calls like the ones
+          you get.
+        </p>
+        <a href={DEMO_HREF} className="fp-btn fp-btn-white fp-btn-lg">
+          Book a demo
+        </a>
+        <span>Opens an email to {CONTACT_EMAIL}</span>
       </div>
     </section>
   );

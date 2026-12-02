@@ -184,7 +184,7 @@ export function HubDemo() {
             <div>Time</div>
             <div>Caller</div>
             <div className="fp-col-wide">Category</div>
-            <div className="fp-col-wide">What they needed</div>
+            <div className="fp-col-wide fp-col-sum">What they needed</div>
             <div>Status</div>
           </div>
           {office.calls.map((call) => {
@@ -193,7 +193,7 @@ export function HubDemo() {
               <button
                 key={call.id}
                 type="button"
-                className="fp-row"
+                className="fp-row-btn"
                 aria-pressed={call.id === selected.id}
                 onClick={() => setOpenId(call.id)}
               >
@@ -202,7 +202,7 @@ export function HubDemo() {
                   {call.caller ?? "No name given"}
                 </span>
                 <span className="fp-cell fp-col-wide">{call.category}</span>
-                <span className="fp-cell fp-col-wide">{call.summary}</span>
+                <span className="fp-cell fp-col-wide fp-col-sum">{call.summary}</span>
                 <span className={`fp-pill fp-pill-${status?.bucket ?? "inbox"}`}>{status?.label ?? "New"}</span>
               </button>
             );
