@@ -6,7 +6,8 @@ import { CONTACT_EMAIL, DEMO_CALENDAR_URL } from "@/lib/site";
 
 /** Hidden from people and screen readers; bots fill it in and are dropped. */
 function Honeypot() {
-  return <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="fp-hp" />;
+  // a checkbox, because browsers auto-fill text boxes but never tick a box on their own
+  return <input type="checkbox" name="_gotcha" value="1" tabIndex={-1} aria-hidden="true" className="fp-hp" />;
 }
 
 function Failed() {

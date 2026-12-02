@@ -2,6 +2,9 @@
 
 export const CONTACT_EMAIL = "info@flowfrontai.com";
 
+/** Where the site's forms are delivered. CONTACT_EMAIL is copied on each one. */
+export const LEAD_INBOX = "giulio@flowfrontai.com";
+
 /** The 15-minute "FlowFront AI Demo" event on Cal.com. */
 export const DEMO_CALENDAR_URL = "https://cal.com/giulio-caruso-qpuxt5/flowfront-demo";
 

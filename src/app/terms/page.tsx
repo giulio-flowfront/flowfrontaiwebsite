@@ -5,7 +5,7 @@ import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of Service — FlowFront AI",
   description:
-    "Terms of Service governing your access to and use of FlowFront AI's website and AI automation services.",
+    "Terms of Service governing your access to and use of FlowFront AI's website, AI receptionist and client hub.",
 };
 
 const sections: readonly LegalSection[] = [
@@ -13,10 +13,10 @@ const sections: readonly LegalSection[] = [
     title: "Services",
     body: (
       <p>
-        FlowFront AI provides AI-powered automation services, including voice receptionist
-        agents, workflow automation, custom AI agents and chatbots, lead generation, CRM
-        automation, and related services. Services may be updated, modified, or discontinued at
-        our discretion.
+        FlowFront AI provides an AI voice receptionist that answers calls for your business,
+        and a client hub where your staff can see and follow up on each call. On request we also
+        build custom automations. Services may be updated, modified, or discontinued at our
+        discretion.
       </p>
     ),
   },
@@ -140,7 +140,7 @@ export default function TermsPage() {
           eyebrow="Legal"
           titleLead="Terms of"
           titleAccent="Service"
-          lastUpdated="January 21, 2026"
+          lastUpdated="December 2, 2026"
           intro={
             <p>
               These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the
