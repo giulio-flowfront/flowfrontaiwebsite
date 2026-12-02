@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
-import { Navigation } from "@/components/Navigation";
+import { SiteFooter, TopBar } from "@/components/front/SiteChrome";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
@@ -98,9 +97,9 @@ const sections: readonly LegalSection[] = [
 
 export default function PrivacyPage() {
   return (
-    <>
-      <Navigation />
-      <main>
+    <div className="fp-site">
+      <TopBar />
+      <main className="fp-inner-main fp-legal">
         <LegalPage
           eyebrow="Legal"
           titleLead="Privacy"
@@ -117,7 +116,7 @@ export default function PrivacyPage() {
           sections={sections}
         />
       </main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </div>
   );
 }

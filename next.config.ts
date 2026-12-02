@@ -30,7 +30,20 @@ const securityHeaders = [
   },
 ];
 
+// The front page now carries the receptionist, the hub and the price. These older pages
+// still exist in src/app; remove a line here to bring one back.
+const foldedIntoFrontPage = [
+  { source: "/ai-receptionist", destination: "/" },
+  { source: "/pricing", destination: "/#pricing" },
+  { source: "/workflow-automation", destination: "/#automations" },
+  { source: "/ai-agents", destination: "/#automations" },
+  { source: "/lead-gen", destination: "/#automations" },
+];
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return foldedIntoFrontPage.map((r) => ({ ...r, permanent: false }));
+  },
   async headers() {
     return [
       {

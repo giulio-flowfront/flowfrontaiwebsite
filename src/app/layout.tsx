@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { dmSans, instrumentSerif, jetbrainsMono } from "@/lib/fonts";
+import "@fontsource-variable/manrope";
 import "./globals.css";
+import "./front.css";
+
+const title = "FlowFront AI | AI receptionist and call hub";
+const description =
+  "FlowFront answers your phone day and night, takes down who called and what they need, and puts every call in one inbox your staff work from. For clinics and home-service businesses.";
 
 export const metadata: Metadata = {
-  title: "FlowFront AI — Your Front Desk, Reimagined",
-  description:
-    "FlowFront AI answers every call, books every appointment, and never puts a customer on hold. The AI receptionist for small businesses — live in 48 hours.",
+  title,
+  description,
   metadataBase: new URL("https://flowfrontai.com"),
-  openGraph: {
-    title: "FlowFront AI — Your Front Desk, Reimagined",
-    description:
-      "The AI receptionist for small businesses. 24/7 call answering, automated booking, and live dashboards. Setup in 48 hours.",
-    type: "website",
-  },
+  openGraph: { title, description, type: "website" },
   icons: { icon: "/favicon.ico" },
 };
 
