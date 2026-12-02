@@ -1,36 +1,15 @@
-/**
- * Where the site's main actions point. One place to change them.
- *
- * Booking, the client login and the automation form are not built yet, so for now
- * the two requests open a pre-filled email and the login goes to a holding page.
- */
+/** Where the site's main actions point. One place to change them. */
 
 export const CONTACT_EMAIL = "info@flowfrontai.com";
 
-function mailto(subject: string, body: string): string {
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+/** The 15-minute "FlowFront AI Demo" event on Cal.com. */
+export const DEMO_CALENDAR_URL = "https://cal.com/giulio-caruso-qpuxt5/flowfront-demo";
 
-/** TODO: replace with the demo booking page once it exists. */
-export const DEMO_HREF = mailto(
-  "FlowFront demo",
-  ["I'd like to book a demo.", "", "Business name:", "Best phone number:", "Good days and times:"].join("\n"),
-);
-
-/** TODO: replace with the automation request form once it exists. */
-export const AUTOMATION_HREF = mailto(
-  "Automation request",
-  [
-    "1. What do you want automated?",
-    "",
-    "",
-    "2. Which tools does it touch today?",
-    "",
-    "",
-    "3. Best phone number or email to reach you:",
-    "",
-  ].join("\n"),
-);
-
-/** TODO: point at the client hub once it is hosted. */
-export const CLIENT_LOGIN_HREF = "/client-login";
+/**
+ * Client login. Set NEXT_PUBLIC_HUB_URL (for example https://app.flowfrontai.com) once the
+ * client hub is hosted and every "Client login" link goes to its sign-in page.
+ * Until then the links go to a short holding page.
+ */
+const hubUrl = process.env.NEXT_PUBLIC_HUB_URL?.replace(/\/+$/, "");
+export const CLIENT_LOGIN_HREF = hubUrl ? `${hubUrl}/login` : "/client-login";
+export const CLIENT_LOGIN_IS_LIVE = Boolean(hubUrl);

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { AUTOMATION_HREF, CONTACT_EMAIL, DEMO_HREF } from "@/lib/site";
+import { DEMO_CALENDAR_URL } from "@/lib/site";
+import { AutomationForm, DemoRequestForm } from "./LeadForms";
 
 /**
  * One band of the front page. The navy rail on the left carries the label and title;
@@ -206,16 +207,7 @@ export function Pricing() {
         ))}
       </ul>
 
-      {/* The only mention of custom automation work on the site. Keep it small. */}
-      <aside id="automations" className="fp-strip" aria-label="Custom automations">
-        <p>
-          <strong>Need something else automated?</strong> We still build custom automations. Answer three
-          questions and we will tell you if it is a fit.
-        </p>
-        <a href={AUTOMATION_HREF} className="fp-btn fp-btn-outline fp-btn-sm">
-          Answer 3 questions
-        </a>
-      </aside>
+      <AutomationForm />
     </Row>
   );
 }
@@ -234,13 +226,19 @@ export function DemoBand() {
       </div>
       <div className="fp-band-action">
         <p>
-          Book a demo and we will walk you through the receptionist and the hub, using calls like the ones
-          you get.
+          Book a 15-minute demo and we will walk you through the receptionist and the hub, using calls like
+          the ones you get.
         </p>
-        <a href={DEMO_HREF} className="fp-btn fp-btn-white fp-btn-lg">
-          Book a demo
-        </a>
-        <span>Opens an email to {CONTACT_EMAIL}</span>
+        <div className="fp-band-pick">
+          <a href={DEMO_CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="fp-btn fp-btn-white fp-btn-lg">
+            Pick a time
+          </a>
+          <span>Opens our booking calendar in a new tab.</span>
+        </div>
+        <div className="fp-band-or">
+          <h3>Or have us call you</h3>
+          <DemoRequestForm />
+        </div>
       </div>
     </section>
   );
