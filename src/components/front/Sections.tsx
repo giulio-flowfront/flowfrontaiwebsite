@@ -225,7 +225,12 @@ export function DemoBand() {
   return (
     <section id="demo" className="fp-band" aria-labelledby="demo-title">
       <div className="fp-band-copy">
-        <h2 id="demo-title">See it take a call for your office.</h2>
+        <div className="fp-row-head">
+          <p className="fp-label">Book a demo</p>
+          <h2 id="demo-title" className="fp-h2">
+            See it take a call for your office.
+          </h2>
+        </div>
       </div>
       <div className="fp-band-action">
         <p>

@@ -38,6 +38,10 @@ body:has(.fp-site) .grain-overlay {
 .fp-site {
   --fp-rail: clamp(440px, 36vw, 620px);
   --fp-pad: clamp(24px, 3.2vw, 44px);
+  --fp-row-pad: 60px;
+  --fp-row-min: 540px;
+  --fp-marker-top: 4px;
+  --fp-rail-line: rgba(141, 180, 255, 0.4);
 
   --fp-navy: #0b1f44;
   --fp-navy-active: #1d3f87;
@@ -540,24 +544,69 @@ body:has(.fp-site) .grain-overlay {
 
 /* ————————————————— Sections: title in the rail, content beside it ————————————————— */
 
+/* Every section takes the height of the tallest one, which is what keeps the rail markers evenly spaced. */
+.fp-rows {
+  display: grid;
+  grid-auto-rows: minmax(var(--fp-row-min), 1fr);
+}
+
 .fp-row {
   display: grid;
   grid-template-columns: var(--fp-rail) minmax(0, 1fr);
 }
 
 .fp-row-rail {
-  padding: 60px var(--fp-pad);
+  position: relative;
+  padding: var(--fp-row-pad) var(--fp-pad);
   background: var(--fp-navy);
   color: var(--fp-rail-text);
 }
 
 .fp-row-head {
-  position: sticky;
-  top: 40px;
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 460px;
+  max-width: 490px;
+  padding-left: 30px;
+}
+
+/*
+ * One line down the rail with a marker at every section title.
+ * Sections share a minimum height on wide screens so the markers land at even intervals.
+ */
+
+.fp-row-rail::before,
+.fp-band-copy::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--fp-pad) + 5px);
+  width: 1px;
+  background: var(--fp-rail-line);
+}
+
+/* The line starts at the first marker and ends at the last one. */
+.fp-rows > .fp-row:first-child .fp-row-rail::before {
+  top: calc(var(--fp-row-pad) + var(--fp-marker-top) + 5px);
+}
+
+.fp-band-copy::before {
+  bottom: auto;
+  height: calc(var(--fp-row-pad) + var(--fp-marker-top) + 5px);
+}
+
+.fp-row-head::before {
+  content: "";
+  position: absolute;
+  top: var(--fp-marker-top);
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--fp-sky);
+  border-radius: 50%;
+  background: var(--fp-navy);
 }
 
 .fp-label {
@@ -569,7 +618,7 @@ body:has(.fp-site) .grain-overlay {
 }
 
 .fp-h2 {
-  font-size: clamp(27px, 2.7vw, 38px);
+  font-size: clamp(26px, 2.4vw, 36px);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.12;
@@ -579,7 +628,7 @@ body:has(.fp-site) .grain-overlay {
 
 .fp-row-main {
   min-width: 0;
-  padding: 60px var(--fp-pad);
+  padding: var(--fp-row-pad) var(--fp-pad);
 }
 
 .fp-row-inner {
@@ -771,25 +820,18 @@ body:has(.fp-site) .grain-overlay {
   display: grid;
   flex: 1 0 auto;
   grid-template-columns: var(--fp-rail) minmax(0, 1fr);
-  align-items: center;
-  border-top: 1px solid var(--fp-navy-line);
+  align-items: start;
   background: var(--fp-navy);
   color: var(--fp-rail-text);
 }
 
 .fp-band-copy,
 .fp-band-action {
-  padding: 88px var(--fp-pad);
+  padding: var(--fp-row-pad) var(--fp-pad) 88px;
 }
 
-.fp-band-copy h2 {
-  max-width: 460px;
-  font-size: clamp(30px, 3.2vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  color: #ffffff;
-  text-wrap: balance;
+.fp-band-copy {
+  position: relative;
 }
 
 .fp-band-action {
@@ -1004,9 +1046,20 @@ body:has(.fp-site) .grain-overlay {
     padding-bottom: 36px;
   }
 
+  .fp-rows {
+    display: block;
+  }
+
+  /* Stacked, the rail is a header on each section, so there is no line to run between them. */
+  .fp-row-rail::before,
+  .fp-band-copy::before,
+  .fp-row-head::before {
+    display: none;
+  }
+
   .fp-row-head {
-    position: static;
     max-width: 560px;
+    padding-left: 0;
   }
 
   .fp-row-main {
@@ -1034,6 +1087,14 @@ body:has(.fp-site) .grain-overlay {
 
   .fp-col-sum {
     display: none;
+  }
+
+  .fp-step {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .fp-step .fp-body {
+    grid-column: 2;
   }
 }
 

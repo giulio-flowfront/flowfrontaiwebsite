@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div className="fp-site">
       <Hero />
-      <main>
+      <main className="fp-rows">
         <HowItWorks />
         <HubSection />
         <WhoItsFor />
