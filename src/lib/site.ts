@@ -9,10 +9,9 @@ export const LEAD_INBOX = "giulio@flowfrontai.com";
 export const DEMO_CALENDAR_URL = "https://cal.com/giulio-caruso-qpuxt5/flowfront-demo";
 
 /**
- * Client login. Set NEXT_PUBLIC_HUB_URL (for example https://app.flowfrontai.com) once the
- * client hub is hosted and every "Client login" link goes to its sign-in page.
- * Until then the links go to a short holding page.
+ * Client login: the hub's sign-in page. The hub runs on Google Cloud; this is its address until
+ * app.flowfrontai.com is set up. NEXT_PUBLIC_HUB_URL overrides it without a code change.
  */
-const hubUrl = process.env.NEXT_PUBLIC_HUB_URL?.replace(/\/+$/, "");
-export const CLIENT_LOGIN_HREF = hubUrl ? `${hubUrl}/login` : "/client-login";
-export const CLIENT_LOGIN_IS_LIVE = Boolean(hubUrl);
+const hubUrl = (process.env.NEXT_PUBLIC_HUB_URL || "https://hub-880871910263.us-east1.run.app").replace(/\/+$/, "");
+export const CLIENT_LOGIN_HREF = `${hubUrl}/login`;
+export const CLIENT_LOGIN_IS_LIVE = true;
