@@ -67,6 +67,10 @@ export function DemoRequestForm() {
             </option>
             <option>Clinic</option>
             <option>Home services</option>
+            <option>Salon or barbershop</option>
+            <option>Med spa</option>
+            <option>Auto shop</option>
+            <option>Professional office</option>
             <option>Something else</option>
           </select>
         </div>

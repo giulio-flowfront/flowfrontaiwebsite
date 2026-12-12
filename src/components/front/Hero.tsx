@@ -25,8 +25,8 @@ export function Hero() {
             <span className="fp-h1-sky">written down.</span>
           </h1>
           <p className="fp-lede">
-            FlowFront answers your phone day and night, takes down who called and what they need, and puts
-            every call in one inbox your staff work from.
+            For any business that books by phone. FlowFront answers day and night, takes down who called
+            and what they need, and puts every call in one inbox your staff work from.
           </p>
           <div className="fp-cta-row">
             <a href="#demo" className="fp-btn fp-btn-white">
@@ -51,7 +51,9 @@ export function Hero() {
           </div>
         </div>
 
-        <p className="fp-rail-foot">Built for clinics and home-service businesses.</p>
+        <p className="fp-rail-foot">
+          Clinics, home services, salons, med spas, auto shops and professional offices.
+        </p>
       </header>
 
       <div className="fp-stage">

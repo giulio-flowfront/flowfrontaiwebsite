@@ -32,7 +32,7 @@ export function SiteFooter() {
             <div className="fp-logo">
               FlowFront <span>AI</span>
             </div>
-            <p>AI receptionist and call hub for clinics and home-service businesses.</p>
+            <p>AI receptionist and call hub for businesses that book by phone.</p>
           </div>
           <nav className="fp-footer-links" aria-label="Footer">
             <Link href="/#how">How it works</Link>

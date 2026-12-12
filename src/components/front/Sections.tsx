@@ -58,11 +58,11 @@ function Check() {
 const steps = [
   {
     title: "The receptionist picks up",
-    body: "An AI receptionist built for your business answers in your office's name, day or night, weekends and holidays. It knows your services, your hours and how you want calls handled.",
+    body: "An AI receptionist built for your business answers in your business's name, day or night, weekends and holidays. It knows your services, your hours and how you want calls handled.",
   },
   {
     title: "The call is written up",
-    body: "The caller's name, callback number and what they need, with a short summary, the recording and the full transcript. Each call is filed under the categories your office uses.",
+    body: "The caller's name, callback number and what they need, with a short summary, the recording and the full transcript. Each call is filed under the categories your business uses.",
   },
   {
     title: "Your staff close it out",
@@ -93,19 +93,19 @@ const hubPoints = [
   },
   {
     title: "Your calls stay yours",
-    body: "Each office sees only its own calls. That separation is enforced in the database, not just on the screen.",
+    body: "Each business sees only its own calls. That separation is enforced in the database, not just on the screen.",
   },
   {
-    title: "Nothing gets deleted",
-    body: "A call cannot be removed, and the record of who did what cannot be edited.",
+    title: "A record of who did what",
+    body: "Staff can delete a hang-up or a wrong number. Nothing else about a call can be edited, and the hub keeps who did what and when.",
   },
   {
-    title: "No passwords to lose",
-    body: "Staff sign in with a one-time link sent to their work email.",
+    title: "A sign-in for each person",
+    body: "Everyone on your staff signs in with their own email and password, never one shared login.",
   },
   {
     title: "Front desk or phone",
-    body: "The same inbox on the office computer and in your pocket.",
+    body: "The same inbox on the front-desk computer and in your pocket.",
   },
 ] as const;
 
@@ -134,37 +134,48 @@ export function HubSection() {
   );
 }
 
+const audiences = [
+  {
+    name: "Clinics",
+    body: "Chiropractic, physical medicine and pain-care offices. New patients, reschedules and records requests land where your front desk expects them.",
+  },
+  {
+    name: "Home services",
+    body: "HVAC, plumbing, roofing and landscaping. New jobs and emergencies are taken down while you are on a roof or under a sink.",
+  },
+  {
+    name: "Salons and barbershops",
+    body: "Bookings and reschedules are written down while every chair is full, so nobody stops mid-cut to pick up the phone.",
+  },
+  {
+    name: "Med spas",
+    body: "Consultation requests and treatment questions are taken down after hours and while your staff are with clients.",
+  },
+  {
+    name: "Auto shops",
+    body: "Drop-offs, quotes and \u201cis my car ready\u201d calls are logged while your hands are under a hood.",
+  },
+  {
+    name: "Professional offices",
+    body: "Law, accounting and insurance offices. New-client calls and meeting changes are written up for whoever handles them.",
+  },
+] as const;
+
 export function WhoItsFor() {
   return (
-    <Row id="who" label="Who it is for" title="Set up around the calls your office gets">
-      <div className="fp-cards">
-        <div className="fp-card">
-          <h3 className="fp-h3">Clinics</h3>
-          <p className="fp-body">
-            Chiropractic, physical medicine and pain-care offices. New patients, reschedules, and records
-            requests from law firms and insurers each land where your front desk expects them.
-          </p>
-          <ul className="fp-tags" aria-label="Sample categories for a clinic">
-            <li>New patient</li>
-            <li>Existing patient</li>
-            <li>Records / Legal</li>
-            <li>Insurance</li>
-          </ul>
-        </div>
-        <div className="fp-card">
-          <h3 className="fp-h3">Home services</h3>
-          <p className="fp-body">
-            HVAC, plumbing, roofing and landscaping. New jobs and emergencies are taken down while you are
-            on a roof or under a sink, ready for a callback when you surface.
-          </p>
-          <ul className="fp-tags" aria-label="Sample categories for a home-service business">
-            <li>New job</li>
-            <li>Emergency</li>
-            <li>Existing customer</li>
-            <li>Vendor / Sales</li>
-          </ul>
-        </div>
+    <Row id="who" label="Who it is for" title="Set up around the calls your business gets">
+      <div className="fp-cards fp-cards-compact">
+        {audiences.map((a) => (
+          <div key={a.name} className="fp-card">
+            <h3 className="fp-h3">{a.name}</h3>
+            <p className="fp-body">{a.body}</p>
+          </div>
+        ))}
       </div>
+      <p className="fp-cards-note">
+        <strong>Don&apos;t see yours?</strong> If your customers call to book, we set the receptionist and the
+        categories up around your business. <a href="#demo">Show us on a demo.</a>
+      </p>
     </Row>
   );
 }
@@ -220,7 +231,7 @@ export function DemoBand() {
         <div className="fp-row-head">
           <p className="fp-label">Book a demo</p>
           <h2 id="demo-title" className="fp-h2">
-            See it take a call for your office.
+            See it take a call for your business.
           </h2>
         </div>
       </div>

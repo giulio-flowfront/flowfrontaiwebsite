@@ -16,9 +16,11 @@ type SampleCall = {
   number: string;
   category: string;
   summary: string;
+  /** What the caller asked to book, when they asked for something: service, then preferred time. */
+  wants?: string;
 };
 
-type Office = { id: "clinic" | "trades"; label: string; name: string; calls: readonly SampleCall[] };
+type Office = { id: string; label: string; name: string; calls: readonly SampleCall[] };
 
 // Same statuses a new client starts with in the hub.
 const STATUSES: readonly { key: string; label: string; bucket: Bucket }[] = [
@@ -43,6 +45,7 @@ const OFFICES: readonly Office[] = [
         category: "New patient",
         summary:
           "Was in a car accident last week and wants the earliest new-patient appointment. Prefers mornings. Left a callback number and date of birth.",
+        wants: "New-patient visit · Mornings",
       },
       {
         id: "c2",
@@ -99,6 +102,7 @@ const OFFICES: readonly Office[] = [
         number: "(555) 555-0158",
         category: "New job",
         summary: "Wants an estimate to replace a 15-year-old furnace before winter. Home most weekdays after 3.",
+        wants: "Furnace estimate · Weekdays after 3",
       },
       {
         id: "t3",
@@ -121,6 +125,202 @@ const OFFICES: readonly Office[] = [
         time: "8:05 AM",
         caller: null,
         number: "(555) 555-0109",
+        category: "Hang-up",
+        summary: "Hung up right after the greeting. Nothing was said.",
+      },
+    ],
+  },
+  {
+    id: "salon",
+    label: "Salon",
+    name: "Sample Salon & Barber",
+    calls: [
+      {
+        id: "s1",
+        time: "4:26 PM",
+        caller: "Quinn Sample",
+        number: "(555) 555-0147",
+        category: "Booking",
+        summary: "New customer. Wants a cut and color on Saturday morning with whoever is free.",
+        wants: "Cut and color · Saturday morning",
+      },
+      {
+        id: "s2",
+        time: "2:10 PM",
+        caller: "Parker Example",
+        number: "(555) 555-0172",
+        category: "Reschedule / Cancel",
+        summary: "Needs to move Thursday's gel manicure to next week. Any day after 4 works.",
+        wants: "Gel manicure · Next week, after 4",
+      },
+      {
+        id: "s3",
+        time: "12:45 PM",
+        caller: "Reese Placeholder",
+        number: "(555) 555-0115",
+        category: "Pricing question",
+        summary: "Asked what hair and makeup for a bridal party of five would cost in June, and whether you travel.",
+      },
+      {
+        id: "s4",
+        time: "10:30 AM",
+        caller: "Blake Demo",
+        number: "(555) 555-0168",
+        category: "Existing customer",
+        summary: "Left a jacket at the salon yesterday afternoon. Asked for it to be held at the front desk.",
+      },
+      {
+        id: "s5",
+        time: "9:14 AM",
+        caller: null,
+        number: "(555) 555-0193",
+        category: "Hang-up",
+        summary: "Hung up right after the greeting. Nothing was said.",
+      },
+    ],
+  },
+  {
+    id: "medspa",
+    label: "Med spa",
+    name: "Sample Med Spa",
+    calls: [
+      {
+        id: "m1",
+        time: "6:52 PM",
+        caller: "Harper Sample",
+        number: "(555) 555-0136",
+        category: "New customer",
+        summary: "Asking about laser hair removal and wants a consultation first. Weekdays after 5 are best.",
+        wants: "Consultation · Weekdays after 5",
+      },
+      {
+        id: "m2",
+        time: "3:05 PM",
+        caller: "Rowan Example",
+        number: "(555) 555-0154",
+        category: "Booking",
+        summary: "Regular client booking a facial for Friday at lunch. Same provider as last time if possible.",
+        wants: "Facial · Friday around noon",
+      },
+      {
+        id: "m3",
+        time: "1:22 PM",
+        caller: "Emerson Placeholder",
+        number: "(555) 555-0128",
+        category: "Pricing question",
+        summary: "Asked what a package of three treatments costs and whether there is a membership.",
+      },
+      {
+        id: "m4",
+        time: "11:40 AM",
+        caller: "Finley Demo",
+        number: "(555) 555-0181",
+        category: "Existing customer",
+        summary: "Running 15 minutes late for a 12:00 appointment. Asked to keep the slot.",
+      },
+      {
+        id: "m5",
+        time: "9:31 AM",
+        caller: null,
+        number: "(555) 555-0104",
+        category: "Hang-up",
+        summary: "Hung up right after the greeting. Nothing was said.",
+      },
+    ],
+  },
+  {
+    id: "auto",
+    label: "Auto shop",
+    name: "Sample Auto Repair",
+    calls: [
+      {
+        id: "a1",
+        time: "5:18 PM",
+        caller: "Dakota Sample",
+        number: "(555) 555-0139",
+        category: "Booking",
+        summary: "Brakes are grinding on a 2016 SUV. Wants it looked at tomorrow morning and will need a ride to work.",
+        wants: "Brake check · Tomorrow morning",
+      },
+      {
+        id: "a2",
+        time: "2:47 PM",
+        caller: "Skyler Example",
+        number: "(555) 555-0162",
+        category: "New customer",
+        summary: "Needs a state inspection before the end of the month. Asked about Saturday hours.",
+        wants: "State inspection · A Saturday",
+      },
+      {
+        id: "a3",
+        time: "12:05 PM",
+        caller: "Hayden Placeholder",
+        number: "(555) 555-0117",
+        category: "Existing customer",
+        summary: "Asking whether the sedan dropped off this morning is ready for pickup.",
+      },
+      {
+        id: "a4",
+        time: "10:12 AM",
+        caller: "Kendall Demo",
+        number: "(555) 555-0185",
+        category: "Pricing question",
+        summary: "Wants a quote for four all-season tires, installed, and how long it would take.",
+      },
+      {
+        id: "a5",
+        time: "8:20 AM",
+        caller: null,
+        number: "(555) 555-0101",
+        category: "Hang-up",
+        summary: "Hung up right after the greeting. Nothing was said.",
+      },
+    ],
+  },
+  {
+    id: "office",
+    label: "Office",
+    name: "Sample Law Office",
+    calls: [
+      {
+        id: "o1",
+        time: "4:02 PM",
+        caller: "Marlowe Sample",
+        number: "(555) 555-0133",
+        category: "New client",
+        summary: "Wants a consultation about a dispute with a landlord over a lease. Free Tuesday or Wednesday afternoon.",
+        wants: "Consultation · Tue or Wed afternoon",
+      },
+      {
+        id: "o2",
+        time: "1:36 PM",
+        caller: "Sawyer Example",
+        number: "(555) 555-0156",
+        category: "Existing client",
+        summary: "Asking whether the documents sent last week arrived and what the next step is.",
+      },
+      {
+        id: "o3",
+        time: "11:50 AM",
+        caller: "Ellis Placeholder",
+        number: "(555) 555-0121",
+        category: "Booking",
+        summary: "Wants to change Friday's 10:00 meeting to a phone call at the same time.",
+        wants: "Phone call · Friday at 10:00",
+      },
+      {
+        id: "o4",
+        time: "10:03 AM",
+        caller: "Tatum Demo",
+        number: "(555) 555-0178",
+        category: "Vendor / Sales",
+        summary: "Sales rep from Example Reporting offering court-reporter rates. Nothing requested.",
+      },
+      {
+        id: "o5",
+        time: "8:44 AM",
+        caller: null,
+        number: "(555) 555-0106",
         category: "Hang-up",
         summary: "Hung up right after the greeting. Nothing was said.",
       },
@@ -151,7 +351,7 @@ export function HubDemo() {
   return (
     <>
       <div className="fp-demo-bar">
-        <p className="fp-demo-hint">This is the inbox your staff work from. Click a call to try it.</p>
+        <p className="fp-demo-hint">This is the inbox your staff work from. Pick your kind of business, then click a call.</p>
         <div className="fp-seg" role="group" aria-label="Show sample calls for">
           {OFFICES.map((o) => (
             <button
@@ -217,6 +417,12 @@ export function HubDemo() {
                 {selected.number} · {selected.category}
               </span>
             </div>
+            {selected.wants ? (
+              <p className="fp-detail-wants">
+                <span>Wants booked</span>
+                {selected.wants}
+              </p>
+            ) : null}
             <p className="fp-detail-summary">{selected.summary}</p>
             <p className="fp-small">Recording and full transcript are one click away in the hub.</p>
           </div>

@@ -318,6 +318,7 @@ body:has(.fp-site) .grain-overlay {
 
 .fp-seg {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -500,6 +501,24 @@ body:has(.fp-site) .grain-overlay {
 .fp-detail-name span {
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+  color: var(--fp-muted);
+}
+
+/* What the caller asked to book: the line staff read first. */
+.fp-detail-wants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fp-detail-wants span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--fp-muted);
 }
 
@@ -708,6 +727,37 @@ body:has(.fp-site) .grain-overlay {
   padding: 28px;
   border: 1px solid var(--fp-line-2);
   border-radius: 12px;
+}
+
+/* Six kinds of business: three across on a desktop, small cards so the section is no taller than
+   the others (every section takes the height of the tallest). The sample inbox above shows each
+   kind's categories, so the cards do not repeat them. */
+.fp-cards-compact {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.fp-cards-compact .fp-card {
+  gap: 8px;
+  padding: 20px 22px;
+}
+
+.fp-cards-compact .fp-body {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.fp-cards-note {
+  margin-top: 20px;
+  font-size: 15.5px;
+  color: var(--fp-ink-2);
+}
+
+.fp-cards-note a {
+  font-weight: 700;
+  color: var(--fp-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .fp-tags {

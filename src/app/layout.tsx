@@ -6,7 +6,7 @@ import "./front.css";
 
 const title = "FlowFront AI | AI receptionist and call hub";
 const description =
-  "FlowFront answers your phone day and night, takes down who called and what they need, and puts every call in one inbox your staff work from. For clinics and home-service businesses.";
+  "FlowFront answers your phone day and night, takes down who called and what they need, and puts every call in one inbox your staff work from. For clinics, home services, salons, med spas, auto shops and any business that books by phone.";
 
 export const metadata: Metadata = {
   title,
