@@ -4,6 +4,7 @@ import {
   HowItWorks,
   HubSection,
   Pricing,
+  ShowcaseVideo,
   WhoItsFor,
 } from "@/components/front/Sections";
 import { SiteFooter } from "@/components/front/SiteChrome";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <main className="fp-rows">
         <HowItWorks />
+        <ShowcaseVideo />
         <HubSection />
         <WhoItsFor />
         <Pricing />

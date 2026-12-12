@@ -109,6 +109,47 @@ const hubPoints = [
   },
 ] as const;
 
+/**
+ * A one-minute narrated walkthrough of the hub. Wide screens get the 16:9 cut, phones the 9:16 cut;
+ * neither downloads until the visitor presses play.
+ */
+export function ShowcaseVideo() {
+  return (
+    <Row
+      id="watch"
+      label="See it in action"
+      title="A minute inside the hub"
+      rail={
+        <p className="fp-body">
+          Sign in, open a call that is already written up, record what happened with one tap and find any
+          caller. This is the hub your staff work from. Every caller shown is made up.
+        </p>
+      }
+    >
+      <video
+        className="fp-video fp-video-wide"
+        controls
+        playsInline
+        preload="none"
+        poster="/videos/hub-showcase-wide.jpg"
+        aria-label="One-minute walkthrough of the FlowFront hub"
+      >
+        <source src="/videos/hub-showcase-wide.mp4" type="video/mp4" />
+      </video>
+      <video
+        className="fp-video fp-video-tall"
+        controls
+        playsInline
+        preload="none"
+        poster="/videos/hub-showcase-tall.jpg"
+        aria-label="One-minute walkthrough of the FlowFront hub"
+      >
+        <source src="/videos/hub-showcase-tall.mp4" type="video/mp4" />
+      </video>
+    </Row>
+  );
+}
+
 export function HubSection() {
   return (
     <Row
