@@ -676,6 +676,40 @@ body:has(.fp-site) .grain-overlay {
   color: var(--fp-rail-text);
 }
 
+/* ————————————————— Showcase video ————————————————— */
+
+.fp-video {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--fp-line-2);
+  border-radius: 14px;
+  background: var(--fp-navy);
+  box-shadow: 0 18px 40px rgba(11, 31, 68, 0.12);
+}
+
+/* Kept under the shared row height (--fp-row-min) so the other sections don't grow with it. */
+.fp-video-wide {
+  aspect-ratio: 16 / 9;
+  max-width: 740px;
+}
+
+.fp-video-tall {
+  display: none;
+  aspect-ratio: 9 / 16;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1000px) {
+  .fp-video-wide {
+    display: none;
+  }
+
+  .fp-video-tall {
+    display: block;
+  }
+}
+
 /* Ruled lists, in the same style as the inbox table */
 
 .fp-ledger {
