@@ -4,9 +4,9 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./front.css";
 
-const title = "FlowFront AI | AI receptionist and call hub";
+const title = "FlowFront AI | An AI receptionist for your business phone";
 const description =
-  "FlowFront answers your phone day and night, takes down who called and what they need, and puts every call in one inbox your staff work from. For clinics, home services, salons, med spas, auto shops and any business that books by phone.";
+  "FlowFront answers your business phone day and night, writes down who called and what they need, and puts every call in one inbox. We set it all up for you. For home services, clinics, salons, med spas, auto shops and any business that books by phone.";
 
 export const metadata: Metadata = {
   title,

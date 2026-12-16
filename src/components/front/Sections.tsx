@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { DEMO_CALENDAR_URL } from "@/lib/site";
-import { AutomationForm, DemoRequestForm } from "./LeadForms";
+import Image from "next/image";
+import { CONTACT_EMAIL, DEMO_CALENDAR_URL } from "@/lib/site";
+import { AutomationForm, GetStartedForm } from "./LeadForms";
 
 /**
  * One band of the front page. The navy rail on the left carries the label and title;
@@ -57,22 +58,23 @@ function Check() {
 
 const steps = [
   {
-    title: "The receptionist picks up",
-    body: "An AI receptionist built for your business answers in your business's name, day or night, weekends and holidays. It knows your services, your hours and how you want calls handled.",
+    title: "We answer",
+    body: "Your AI receptionist picks up in your business's name. Day or night, weekends and holidays.",
   },
   {
-    title: "The call is written up",
-    body: "The caller's name, callback number and what they need, with a short summary, the recording and the full transcript. Each call is filed under the categories your business uses.",
+    title: "We write it down",
+    body: "Who called, their number and what they need. You also get the recording and every word of the call in writing.",
   },
   {
-    title: "Your staff close it out",
-    body: "The call lands in your inbox. One tap records what happened next: called back, booked, left a voicemail. The hub stamps who did it and when.",
+    title: "You call them back",
+    body: "Each call waits in your inbox. One tap says what you did: called back, booked or left a voicemail.",
   },
 ] as const;
 
+/** What the product does, in three steps, then a one-minute look at the inbox itself. */
 export function HowItWorks() {
   return (
-    <Row id="how" label="How it works" title="What happens when your phone rings">
+    <Row id="how" label="How it works" title="Three things happen when your phone rings">
       <ol className="fp-ledger">
         {steps.map((step, i) => (
           <li key={step.title} className="fp-step">
@@ -82,89 +84,125 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
+
+      {/* Wide screens get the 16:9 cut, phones the 9:16 cut; neither downloads until the visitor presses play. */}
+      <div className="fp-watch">
+        <h3 className="fp-h3">Watch a minute inside the inbox</h3>
+        <video
+          className="fp-video fp-video-wide"
+          controls
+          playsInline
+          preload="none"
+          poster="/videos/hub-showcase-wide.jpg"
+          aria-label="One-minute walkthrough of the FlowFront inbox"
+        >
+          <source src="/videos/hub-showcase-wide.mp4" type="video/mp4" />
+        </video>
+        <video
+          className="fp-video fp-video-tall"
+          controls
+          playsInline
+          preload="none"
+          poster="/videos/hub-showcase-tall.jpg"
+          aria-label="One-minute walkthrough of the FlowFront inbox"
+        >
+          <source src="/videos/hub-showcase-tall.mp4" type="video/mp4" />
+        </video>
+        <p className="fp-small">Every caller shown is made up.</p>
+      </div>
     </Row>
   );
 }
 
-const hubPoints = [
+const setup = [
   {
-    title: "Only we change the setup",
-    body: "Categories, statuses and call routing are locked. Staff ask for a change from inside the hub and we make it for them.",
+    who: "You",
+    title: "Tell us about your business",
+    body: "Your services, your hours and the questions your callers ask.",
   },
   {
-    title: "Your calls stay yours",
-    body: "Each business sees only its own calls. That separation is enforced in the database, not just on the screen.",
+    who: "We",
+    title: "Build your receptionist",
+    body: "It learns your business and answers in your business's name.",
   },
   {
-    title: "A record of who did what",
-    body: "Staff can delete a hang-up or a wrong number. Nothing else about a call can be edited, and the hub keeps who did what and when.",
+    who: "We",
+    title: "Set up your inbox",
+    body: "With the kinds of calls your business gets, and a sign-in for each person on your team.",
   },
   {
-    title: "A sign-in for each person",
-    body: "Everyone on your staff signs in with their own email and password, never one shared login.",
-  },
-  {
-    title: "Front desk or phone",
-    body: "The same inbox on the front-desk computer and in your pocket.",
+    who: "You",
+    title: "Forward your phone",
+    body: "We show you how. You keep your number.",
   },
 ] as const;
 
-/**
- * A one-minute narrated walkthrough of the hub. Wide screens get the 16:9 cut, phones the 9:16 cut;
- * neither downloads until the visitor presses play.
- */
-export function ShowcaseVideo() {
+/** Who does what between saying yes and the phone being answered. */
+export function SetUp() {
   return (
     <Row
-      id="watch"
-      label="See it in action"
-      title="A minute inside the hub"
-      rail={
-        <p className="fp-body">
-          Sign in, open a call that is already written up, record what happened with one tap and find any
-          caller. This is the hub your staff work from. Every caller shown is made up.
-        </p>
-      }
+      id="setup"
+      label="Getting set up"
+      title="We set it up for you"
+      rail={<p className="fp-body">You do two small things. We do the rest.</p>}
     >
-      <video
-        className="fp-video fp-video-wide"
-        controls
-        playsInline
-        preload="none"
-        poster="/videos/hub-showcase-wide.jpg"
-        aria-label="One-minute walkthrough of the FlowFront hub"
-      >
-        <source src="/videos/hub-showcase-wide.mp4" type="video/mp4" />
-      </video>
-      <video
-        className="fp-video fp-video-tall"
-        controls
-        playsInline
-        preload="none"
-        poster="/videos/hub-showcase-tall.jpg"
-        aria-label="One-minute walkthrough of the FlowFront hub"
-      >
-        <source src="/videos/hub-showcase-tall.mp4" type="video/mp4" />
-      </video>
+      <ol className="fp-ledger">
+        {setup.map((step) => (
+          <li key={step.title} className="fp-step fp-step-who">
+            <span className={`fp-who${step.who === "We" ? " fp-who-we" : ""}`}>{step.who}</span>
+            <h3 className="fp-h3">{step.title}</h3>
+            <p className="fp-body">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="fp-done">
+        <Check />
+        <span>
+          <strong>Then your phone is answered.</strong> Every call is picked up and written down.
+        </span>
+      </p>
     </Row>
   );
 }
 
-export function HubSection() {
+const yours = [
+  {
+    title: "Your greeting",
+    body: "Change the first thing callers hear. Add a line for a snow day and it switches itself off.",
+  },
+  {
+    title: "Your hours and closed days",
+    body: "Callers are told when you are open and when you are back.",
+  },
+  {
+    title: "What your receptionist knows",
+    body: "Add a service or the answer to a common question. Nothing changes for callers until you publish it, and you can always go back.",
+  },
+  {
+    title: "Your team",
+    body: "Each person gets their own sign-in. Add or remove people yourself.",
+  },
+  {
+    title: "Private to you",
+    body: "Only your team sees your calls. The inbox keeps a record of who did what.",
+  },
+  {
+    title: "Computer or phone",
+    body: "The same inbox at the front desk and in your pocket.",
+  },
+] as const;
+
+/** What a client can change once they are live. */
+export function InCharge() {
   return (
     <Row
-      id="hub"
-      label="The hub"
-      title="One inbox. No spreadsheet to break."
-      rail={
-        <p className="fp-body">
-          A call log kept in a shared spreadsheet stops working the day someone renames a tab. The hub is
-          built so that cannot happen.
-        </p>
-      }
+      id="yours"
+      label="After that"
+      title="You are in charge"
+      rail={<p className="fp-body">Change things yourself, any time. Or ask us, and we do it for you.</p>}
     >
       <dl className="fp-ledger">
-        {hubPoints.map((point) => (
+        {yours.map((point) => (
           <div key={point.title} className="fp-ledger-row">
             <dt>{point.title}</dt>
             <dd>{point.body}</dd>
@@ -175,65 +213,20 @@ export function HubSection() {
   );
 }
 
-const audiences = [
-  {
-    name: "Clinics",
-    body: "Chiropractic, physical medicine and pain-care offices. New patients, reschedules and records requests land where your front desk expects them.",
-  },
-  {
-    name: "Home services",
-    body: "HVAC, plumbing, roofing and landscaping. New jobs and emergencies are taken down while you are on a roof or under a sink.",
-  },
-  {
-    name: "Salons and barbershops",
-    body: "Bookings and reschedules are written down while every chair is full, so nobody stops mid-cut to pick up the phone.",
-  },
-  {
-    name: "Med spas",
-    body: "Consultation requests and treatment questions are taken down after hours and while your staff are with clients.",
-  },
-  {
-    name: "Auto shops",
-    body: "Drop-offs, quotes and \u201cis my car ready\u201d calls are logged while your hands are under a hood.",
-  },
-  {
-    name: "Professional offices",
-    body: "Law, accounting and insurance offices. New-client calls and meeting changes are written up for whoever handles them.",
-  },
-] as const;
-
-export function WhoItsFor() {
-  return (
-    <Row id="who" label="Who it is for" title="Set up around the calls your business gets">
-      <div className="fp-cards fp-cards-compact">
-        {audiences.map((a) => (
-          <div key={a.name} className="fp-card">
-            <h3 className="fp-h3">{a.name}</h3>
-            <p className="fp-body">{a.body}</p>
-          </div>
-        ))}
-      </div>
-      <p className="fp-cards-note">
-        <strong>Don&apos;t see yours?</strong> If your customers call to book, we set the receptionist and the
-        categories up around your business. <a href="#demo">Show us on a demo.</a>
-      </p>
-    </Row>
-  );
-}
-
 const included = [
-  "An AI receptionist built around your services, hours and how you want calls handled",
-  "Your own hub, with a sign-in for each person on your staff",
-  "A summary, the recording and the full transcript of every call",
-  "Changes to your setup made for you whenever you ask",
+  "Your AI receptionist, built for your business",
+  "Your inbox, with a sign-in for each person on your team",
+  "A summary, the recording and the full written call, every time",
+  "Setup done for you",
+  "Changes whenever you ask",
 ] as const;
 
 export function Pricing() {
   return (
     <Row
       id="pricing"
-      label="Pricing"
-      title="One plan. Everything included."
+      label="Price"
+      title="One price. Everything included."
       rail={
         <>
           <p className="fp-price">
@@ -244,8 +237,8 @@ export function Pricing() {
             plus <strong>$500</strong> one-time setup
           </p>
           <p className="fp-referral">Referred by a current client? The $500 setup fee is waived.</p>
-          <a href="#demo" className="fp-btn fp-btn-white">
-            Book a demo
+          <a href="#start" className="fp-btn fp-btn-white">
+            Get started
           </a>
         </>
       }
@@ -264,33 +257,83 @@ export function Pricing() {
   );
 }
 
-/** Where the rail opens out to the full width of the page. */
-export function DemoBand() {
+const questions = [
+  {
+    q: "Do I keep my phone number?",
+    a: "Yes. You forward your business line to your receptionist. Your number stays yours.",
+  },
+  {
+    q: "Can my front desk still answer first?",
+    a: "Yes. Your receptionist can take every call, or only the calls nobody picks up. The price is the same.",
+  },
+  {
+    q: "What if it does not know the answer?",
+    a: "It does not guess. It takes a message, and your team calls back.",
+  },
+  {
+    q: "Do I have to set anything up?",
+    a: "No. We build your receptionist and your inbox for you. You tell us about your business and forward your phone.",
+  },
+  {
+    q: "Can I change things later?",
+    a: "Yes. Change your greeting, your hours and what your receptionist knows yourself, or ask us to.",
+  },
+  {
+    q: "Who can see my calls?",
+    a: "Only your team. Each person signs in with their own email and password.",
+  },
+  {
+    q: "How do I start?",
+    a: "Fill in the short form below. We call you, show you the receptionist with calls like yours, and get you set up.",
+  },
+] as const;
+
+export function Questions() {
   return (
-    <section id="demo" className="fp-band" aria-labelledby="demo-title">
+    <Row id="questions" label="Questions" title="What owners ask first">
+      <dl className="fp-ledger">
+        {questions.map((item) => (
+          <div key={item.q} className="fp-ledger-row fp-qa">
+            <dt>{item.q}</dt>
+            <dd>{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </Row>
+  );
+}
+
+/** Where the rail opens out to the full width of the page: the one form that starts everything. */
+export function StartBand() {
+  return (
+    <section id="start" className="fp-band" aria-labelledby="start-title">
       <div className="fp-band-copy">
+        {/* Older links and ads point at #demo. */}
+        <span id="demo" aria-hidden="true" />
         <div className="fp-row-head">
-          <p className="fp-label">Book a demo</p>
-          <h2 id="demo-title" className="fp-h2">
-            See it take a call for your business.
+          <p className="fp-label">Get started</p>
+          <h2 id="start-title" className="fp-h2">
+            Tell us four things. We do the rest.
           </h2>
+        </div>
+        <div className="fp-founder">
+          <Image src="/giulio.jpg" alt="Giulio, who runs FlowFront AI" width={64} height={64} />
+          <p>
+            Hi, I&apos;m Giulio. I run FlowFront AI and I set up every receptionist myself. Questions first?
+            Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          </p>
         </div>
       </div>
       <div className="fp-band-action">
-        <p>
-          Book a 15-minute demo and we will walk you through the receptionist and the hub, using calls like
-          the ones you get.
-        </p>
-        <div className="fp-band-pick">
-          <a href={DEMO_CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="fp-btn fp-btn-white fp-btn-lg">
-            Pick a time
+        <p>We call you, show you the receptionist with calls like yours, and get you set up.</p>
+        <GetStartedForm />
+        <p className="fp-band-alt">
+          Rather pick a time yourself?{" "}
+          <a href={DEMO_CALENDAR_URL} target="_blank" rel="noopener noreferrer">
+            Book a 15-minute demo
           </a>
-          <span>Opens our booking calendar in a new tab.</span>
-        </div>
-        <div className="fp-band-or">
-          <h3>Or have us call you</h3>
-          <DemoRequestForm />
-        </div>
+          . It opens our calendar in a new tab.
+        </p>
       </div>
     </section>
   );

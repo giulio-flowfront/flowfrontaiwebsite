@@ -39,7 +39,6 @@ body:has(.fp-site) .grain-overlay {
   --fp-rail: clamp(440px, 36vw, 620px);
   --fp-pad: clamp(24px, 3.2vw, 44px);
   --fp-row-pad: 60px;
-  --fp-row-min: 540px;
   --fp-marker-top: 4px;
   --fp-rail-line: rgba(141, 180, 255, 0.4);
 
@@ -177,13 +176,9 @@ body:has(.fp-site) .grain-overlay {
   min-height: 44px;
 }
 
-.fp-rail-login {
+/* Phones only: see the narrow-screen rules. */
+.fp-rail-cta {
   display: none;
-  align-items: center;
-  min-height: 44px;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 15px;
 }
 
 .fp-rail-body {
@@ -316,10 +311,23 @@ body:has(.fp-site) .grain-overlay {
   color: var(--fp-muted);
 }
 
+.fp-demo-hint strong {
+  color: var(--fp-ink);
+  font-weight: 800;
+}
+
 .fp-seg {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.fp-demo-blurb {
+  flex-basis: 100%;
+  min-height: 3em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--fp-ink-2);
 }
 
 .fp-chip-btn {
@@ -563,15 +571,9 @@ body:has(.fp-site) .grain-overlay {
 
 /* ————————————————— Sections: title in the rail, content beside it ————————————————— */
 
-/* Every section takes the height of the tallest one, which is what keeps the rail markers evenly spaced. */
+/* Each section is as tall as what is in it, so there are no empty stretches between them. */
 .fp-rows {
-  display: grid;
-  grid-auto-rows: minmax(var(--fp-row-min), 1fr);
-}
-
-/* Set when the automation questions open: rows keep their height and only that section grows. */
-.fp-rows[data-pinned] {
-  grid-auto-rows: minmax(var(--fp-row-min), auto);
+  display: block;
 }
 
 .fp-row {
@@ -595,10 +597,7 @@ body:has(.fp-site) .grain-overlay {
   padding-left: 30px;
 }
 
-/*
- * One line down the rail with a marker at every section title.
- * Sections share a minimum height on wide screens so the markers land at even intervals.
- */
+/* One line down the rail with a marker at every section title. */
 
 .fp-row-rail::before,
 .fp-band-copy::before {
@@ -676,7 +675,14 @@ body:has(.fp-site) .grain-overlay {
   color: var(--fp-rail-text);
 }
 
-/* ————————————————— Showcase video ————————————————— */
+/* ————————————————— Showcase video, under the three steps ————————————————— */
+
+.fp-watch {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 44px;
+}
 
 .fp-video {
   display: block;
@@ -687,7 +693,6 @@ body:has(.fp-site) .grain-overlay {
   box-shadow: 0 18px 40px rgba(11, 31, 68, 0.12);
 }
 
-/* Kept under the shared row height (--fp-row-min) so the other sections don't grow with it. */
 .fp-video-wide {
   aspect-ratio: 16 / 9;
   max-width: 740px;
@@ -696,8 +701,7 @@ body:has(.fp-site) .grain-overlay {
 .fp-video-tall {
   display: none;
   aspect-ratio: 9 / 16;
-  max-width: 420px;
-  margin: 0 auto;
+  max-width: 300px;
 }
 
 @media (max-width: 1000px) {
@@ -732,6 +736,47 @@ body:has(.fp-site) .grain-overlay {
   color: var(--fp-accent);
 }
 
+/* "You" or "We" in front of each setup step */
+.fp-step-who {
+  grid-template-columns: 52px minmax(0, 250px) minmax(0, 1fr);
+  align-items: center;
+}
+
+.fp-who {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  border: 1px solid var(--fp-field);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--fp-ink-2);
+}
+
+.fp-who-we {
+  border-color: var(--fp-accent);
+  background: var(--fp-accent);
+  color: #ffffff;
+}
+
+.fp-done {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--fp-tint);
+  color: var(--fp-ink);
+  line-height: 1.5;
+}
+
+.fp-done svg {
+  flex: none;
+  margin-top: 2px;
+}
+
 .fp-ledger-row {
   display: grid;
   grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
@@ -748,50 +793,9 @@ body:has(.fp-site) .grain-overlay {
   color: var(--fp-ink-2);
 }
 
-.fp-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 20px;
-}
-
-.fp-card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 28px;
-  border: 1px solid var(--fp-line-2);
-  border-radius: 12px;
-}
-
-/* Six kinds of business: three across on a desktop, small cards so the section is no taller than
-   the others (every section takes the height of the tallest). The sample inbox above shows each
-   kind's categories, so the cards do not repeat them. */
-.fp-cards-compact {
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 16px;
-}
-
-.fp-cards-compact .fp-card {
-  gap: 8px;
-  padding: 20px 22px;
-}
-
-.fp-cards-compact .fp-body {
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.fp-cards-note {
-  margin-top: 20px;
-  font-size: 15.5px;
-  color: var(--fp-ink-2);
-}
-
-.fp-cards-note a {
-  font-weight: 700;
-  color: var(--fp-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* Questions: the question needs more room than a two-word label */
+.fp-qa {
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
 }
 
 .fp-tags {
@@ -950,33 +954,38 @@ body:has(.fp-site) .grain-overlay {
   line-height: 1.6;
 }
 
-.fp-band-pick {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-}
-
-.fp-band-pick span {
-  font-size: 13.5px;
+.fp-band-action .fp-band-alt {
+  font-size: 15px;
   color: var(--fp-rail-dim);
 }
 
-.fp-band-or {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: 640px;
-  margin-top: 12px;
-  padding-top: 24px;
-  border-top: 1px solid var(--fp-navy-line);
+.fp-band-alt a,
+.fp-founder a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.fp-band-or h3 {
-  font-size: 17px;
-  font-weight: 800;
-  color: #ffffff;
+/* Who runs it: a face and one sentence, under the band's title */
+.fp-founder {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 460px;
+  margin-top: 32px;
+  padding-left: 30px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.fp-founder img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--fp-navy-line);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* ————————————————— Forms ————————————————— */
@@ -1051,17 +1060,6 @@ body:has(.fp-site) .grain-overlay {
   opacity: 0;
 }
 
-.fp-btn-ghost {
-  border: 1px solid #5b78b8;
-  background: transparent;
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.fp-btn-ghost:hover {
-  background: var(--fp-navy-active);
-}
-
 .fp-form button.fp-btn {
   cursor: pointer;
 }
@@ -1101,10 +1099,22 @@ body:has(.fp-site) .grain-overlay {
   color: var(--fp-rail-text);
 }
 
+.fp-form-done ol {
+  margin: 4px 0 4px 20px;
+  list-style: decimal;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
 .fp-form-done a {
   color: #ffffff;
   font-weight: 700;
   text-decoration: underline;
+}
+
+/* The phone button that stays in view: nothing on wide screens. */
+.fp-mobile-start {
+  display: none;
 }
 
 /* ————————————————— Footer ————————————————— */
@@ -1277,7 +1287,7 @@ body:has(.fp-site) .grain-overlay {
     margin-top: 0;
   }
 
-  .fp-rail-login {
+  .fp-rail-cta {
     display: inline-flex;
   }
 
@@ -1329,6 +1339,37 @@ body:has(.fp-site) .grain-overlay {
     padding-top: 20px;
     padding-bottom: 64px;
   }
+
+  .fp-founder {
+    margin-top: 22px;
+    padding-left: 0;
+  }
+
+  .fp-mobile-start {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--fp-line-2);
+    background: #ffffff;
+    box-shadow: 0 -6px 20px rgba(11, 31, 68, 0.1);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+
+  .fp-mobile-start[data-show="true"] {
+    transform: none;
+    visibility: visible;
+  }
+
+  .fp-mobile-start .fp-btn {
+    flex: 1;
+    justify-content: center;
+  }
 }
 
 /* Between a laptop and a tablet the inbox has no room for the summary column; the panel below shows it. */
@@ -1344,6 +1385,10 @@ body:has(.fp-site) .grain-overlay {
 
   .fp-step {
     grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .fp-step-who {
+    grid-template-columns: 52px minmax(0, 1fr);
   }
 
   .fp-step .fp-body {
@@ -1369,16 +1414,16 @@ body:has(.fp-site) .grain-overlay {
     grid-template-columns: 24px minmax(0, 1fr);
   }
 
+  .fp-step-who {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
   .fp-step .fp-body {
     grid-column: 2;
   }
 
   .fp-ledger-row {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .fp-card {
-    padding: 22px;
   }
 
   .fp-price strong {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { businessTypeFromLink, pickBusinessType, usePickedBusinessType, type BusinessTypeId } from "@/lib/business-type";
 
 /**
  * A working sample of the client hub's inbox for the front page.
@@ -20,7 +21,22 @@ type SampleCall = {
   wants?: string;
 };
 
-type Office = { id: string; label: string; name: string; calls: readonly SampleCall[] };
+type Office = { id: BusinessTypeId; label: string; name: string; calls: readonly SampleCall[] };
+
+/** The order of the buttons, and the one the inbox opens on. A link with ?for= opens on another. */
+const ORDER: readonly BusinessTypeId[] = ["trades", "clinic", "salon", "medspa", "auto", "office"];
+
+/** One line under the buttons: who this kind of business is and what the receptionist takes off their hands. */
+const BLURBS: Record<BusinessTypeId, string> = {
+  trades:
+    "HVAC, plumbing, roofing and landscaping. New jobs and emergencies are written down while you are on a roof or under a sink.",
+  clinic:
+    "Chiropractic, physical medicine and pain-care offices. New patients, reschedules and records requests are written down for your front desk.",
+  salon: "Salons and barbershops. Bookings and reschedules are written down while every chair is full.",
+  medspa: "Med spas. Consultation requests and treatment questions are written down after hours and while you are with clients.",
+  auto: "Auto shops. Drop-offs, quotes and \u201cis my car ready\u201d calls are written down while your hands are under a hood.",
+  office: "Law, accounting and insurance offices. New-client calls and meeting changes are written down for whoever handles them.",
+};
 
 // Same statuses a new client starts with in the hub.
 const STATUSES: readonly { key: string; label: string; bucket: Bucket }[] = [
@@ -329,11 +345,19 @@ const OFFICES: readonly Office[] = [
 ];
 
 export function HubDemo() {
-  const [officeId, setOfficeId] = useState<Office["id"]>("clinic");
+  const picked = usePickedBusinessType();
   const [openId, setOpenId] = useState<string | null>(null);
   const [marks, setMarks] = useState<Record<string, string>>({});
 
-  const office = OFFICES.find((o) => o.id === officeId) ?? OFFICES[0];
+  // A link such as /?for=clinic opens on that kind of business. Read after the page loads, so the
+  // page itself can stay a plain file that is the same for every visitor.
+  useEffect(() => {
+    const fromLink = businessTypeFromLink(window.location.search);
+    if (fromLink) pickBusinessType(fromLink);
+  }, []);
+
+  const offices = ORDER.map((id) => OFFICES.find((o) => o.id === id)).filter((o): o is Office => Boolean(o));
+  const office = offices.find((o) => o.id === picked) ?? offices[0];
   const selected = office.calls.find((c) => c.id === openId) ?? office.calls[0];
   const statusOf = (id: string) => STATUSES.find((s) => s.key === marks[id]);
   const selectedStatus = statusOf(selected.id);
@@ -351,16 +375,18 @@ export function HubDemo() {
   return (
     <>
       <div className="fp-demo-bar">
-        <p className="fp-demo-hint">This is the inbox your staff work from. Pick your kind of business, then click a call.</p>
+        <p className="fp-demo-hint">
+          <strong>Try it.</strong> This is the inbox your team will use. Pick your kind of business, then tap a call.
+        </p>
         <div className="fp-seg" role="group" aria-label="Show sample calls for">
-          {OFFICES.map((o) => (
+          {offices.map((o) => (
             <button
               key={o.id}
               type="button"
               className="fp-chip-btn"
               aria-pressed={o.id === office.id}
               onClick={() => {
-                setOfficeId(o.id);
+                pickBusinessType(o.id);
                 setOpenId(null);
               }}
             >
@@ -368,6 +394,9 @@ export function HubDemo() {
             </button>
           ))}
         </div>
+        <p className="fp-demo-blurb" aria-live="polite">
+          {BLURBS[office.id]}
+        </p>
       </div>
 
       <div className="fp-inbox">
@@ -424,7 +453,7 @@ export function HubDemo() {
               </p>
             ) : null}
             <p className="fp-detail-summary">{selected.summary}</p>
-            <p className="fp-small">Recording and full transcript are one click away in the hub.</p>
+            <p className="fp-small">The recording and every word of the call are one tap away.</p>
           </div>
           <div className="fp-detail-actions">
             <h3>What happened next?</h3>
@@ -443,7 +472,7 @@ export function HubDemo() {
             </div>
             <p className="fp-small" aria-live="polite">
               {selectedStatus ? `Marked ${selectedStatus.label}. ` : "One tap. "}
-              In the hub, your name and the time are recorded for you.
+              Your name and the time are saved for you.
             </p>
           </div>
         </div>
