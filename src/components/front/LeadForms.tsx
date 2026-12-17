@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePickedBusinessType, type BusinessTypeId } from "@/lib/business-type";
 import { useLeadForm } from "@/lib/lead";
 import { CONTACT_EMAIL, DEMO_CALENDAR_URL } from "@/lib/site";
 
@@ -18,16 +19,47 @@ function Failed() {
   );
 }
 
-/** "Have us call you" in the demo band. The calendar button beside it is the faster path. */
-export function DemoRequestForm() {
-  const { state, onSubmit } = useLeadForm((f) => `Demo request: ${f.business || "new lead"}`);
+const BUSINESS_TYPES = [
+  "Home services",
+  "Clinic",
+  "Salon or barbershop",
+  "Med spa",
+  "Auto shop",
+  "Professional office",
+  "Something else",
+] as const;
+
+/** The option that matches each button in the sample inbox. */
+const TYPE_FOR: Record<BusinessTypeId, (typeof BUSINESS_TYPES)[number]> = {
+  trades: "Home services",
+  clinic: "Clinic",
+  salon: "Salon or barbershop",
+  medspa: "Med spa",
+  auto: "Auto shop",
+  office: "Professional office",
+};
+
+/**
+ * The one form that starts everything. If the visitor picked a kind of business in the sample
+ * inbox, the form already has it; they can still change it.
+ */
+export function GetStartedForm() {
+  const { state, onSubmit } = useLeadForm((f) => `Get started: ${f.business || "new lead"}`);
+  const picked = usePickedBusinessType();
+  const [chosen, setChosen] = useState<string | null>(null);
+  const businessType = chosen ?? (picked ? TYPE_FOR[picked] : "");
 
   if (state === "sent") {
     return (
       <div className="fp-form-done" role="status">
-        <strong>Got it. We will call you to set up your demo.</strong>
+        <strong>Got it. We will call you.</strong>
+        <ol>
+          <li>We show you the receptionist with calls like yours.</li>
+          <li>You tell us about your business.</li>
+          <li>We set everything up.</li>
+        </ol>
         <p>
-          Want to lock in a time now?{" "}
+          Want to pick the time yourself?{" "}
           <a href={DEMO_CALENDAR_URL} target="_blank" rel="noopener noreferrer">
             Open the calendar
           </a>
@@ -42,42 +74,38 @@ export function DemoRequestForm() {
       <Honeypot />
       <div className="fp-form-grid">
         <div className="fp-field">
-          <label htmlFor="demo-name">Your name</label>
-          <input id="demo-name" name="name" type="text" autoComplete="name" required />
+          <label htmlFor="start-name">Your name</label>
+          <input id="start-name" name="name" type="text" autoComplete="name" required />
         </div>
         <div className="fp-field">
-          <label htmlFor="demo-business">Business name</label>
-          <input id="demo-business" name="business" type="text" autoComplete="organization" required />
+          <label htmlFor="start-business">Business name</label>
+          <input id="start-business" name="business" type="text" autoComplete="organization" required />
         </div>
         <div className="fp-field">
-          <label htmlFor="demo-phone">Phone number</label>
-          <input id="demo-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required />
+          <label htmlFor="start-phone">Phone number</label>
+          <input id="start-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required />
         </div>
         <div className="fp-field">
-          <label htmlFor="demo-email">
-            Email <span>(optional)</span>
-          </label>
-          <input id="demo-email" name="email" type="email" autoComplete="email" />
-        </div>
-        <div className="fp-field">
-          <label htmlFor="demo-type">Type of business</label>
-          <select id="demo-type" name="business_type" defaultValue="" required>
+          <label htmlFor="start-type">Kind of business</label>
+          <select id="start-type" name="business_type" value={businessType} onChange={(e) => setChosen(e.target.value)} required>
             <option value="" disabled>
               Choose one
             </option>
-            <option>Clinic</option>
-            <option>Home services</option>
-            <option>Salon or barbershop</option>
-            <option>Med spa</option>
-            <option>Auto shop</option>
-            <option>Professional office</option>
-            <option>Something else</option>
+            {BUSINESS_TYPES.map((type) => (
+              <option key={type}>{type}</option>
+            ))}
           </select>
+        </div>
+        <div className="fp-field">
+          <label htmlFor="start-email">
+            Email <span>(optional)</span>
+          </label>
+          <input id="start-email" name="email" type="email" autoComplete="email" />
         </div>
       </div>
       {state === "failed" ? <Failed /> : null}
-      <button type="submit" className="fp-btn fp-btn-ghost" disabled={state === "sending"}>
-        {state === "sending" ? "Sending…" : "Request a call"}
+      <button type="submit" className="fp-btn fp-btn-white fp-btn-lg" disabled={state === "sending"}>
+        {state === "sending" ? "Sending…" : "Get started"}
       </button>
     </form>
   );
@@ -88,19 +116,6 @@ export function AutomationForm() {
   const [open, setOpen] = useState(false);
   const { state, onSubmit } = useLeadForm(() => "Automation request");
 
-  function openForm() {
-    // The sections share one height so the rail markers stay evenly spaced. Opening this form
-    // makes its section taller; pin the others at their current height first so nothing above
-    // or below jumps.
-    const rows = document.querySelector<HTMLElement>(".fp-rows");
-    const first = rows?.firstElementChild;
-    if (rows && first && getComputedStyle(rows).display === "grid") {
-      rows.style.setProperty("--fp-row-min", `${first.getBoundingClientRect().height}px`);
-      rows.dataset.pinned = "true";
-    }
-    setOpen(true);
-  }
-
   return (
     <aside id="automations" className="fp-strip" aria-label="Custom automations">
       <div className="fp-strip-top">
@@ -109,7 +124,7 @@ export function AutomationForm() {
           questions and we will tell you if it is a fit.
         </p>
         {!open && state !== "sent" ? (
-          <button type="button" className="fp-btn fp-btn-outline fp-btn-sm" onClick={openForm}>
+          <button type="button" className="fp-btn fp-btn-outline fp-btn-sm" onClick={() => setOpen(true)}>
             Answer 3 questions
           </button>
         ) : null}

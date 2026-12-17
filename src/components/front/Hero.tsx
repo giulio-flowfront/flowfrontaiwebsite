@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CLIENT_LOGIN_HREF } from "@/lib/site";
 import { HubDemo } from "./HubDemo";
 
-/** The front page's opening screen: the hub's navy rail on the left, a working sample inbox on the right. */
+/** The front page's opening screen: the navy rail on the left, a working sample inbox on the right. */
 export function Hero() {
   return (
     <div className="fp-hero">
@@ -11,13 +11,14 @@ export function Hero() {
           <Link href="/" className="fp-logo">
             FlowFront <span>AI</span>
           </Link>
-          <Link href={CLIENT_LOGIN_HREF} className="fp-rail-login">
-            Client login
-          </Link>
+          {/* Phones only: the one button a new visitor needs. Client login is in the footer. */}
+          <a href="#start" className="fp-btn fp-btn-white fp-btn-sm fp-rail-cta">
+            Get started
+          </a>
         </div>
 
         <div className="fp-rail-body">
-          <p className="fp-eyebrow">AI receptionist and call hub</p>
+          <p className="fp-eyebrow">AI receptionist for your business phone</p>
           <h1 className="fp-h1">
             <span>Every call</span>
             <span>answered.</span>
@@ -25,12 +26,12 @@ export function Hero() {
             <span className="fp-h1-sky">written down.</span>
           </h1>
           <p className="fp-lede">
-            For any business that books by phone. FlowFront answers day and night, takes down who called
-            and what they need, and puts every call in one inbox your staff work from.
+            FlowFront answers your phone day and night, writes down who called and what they need, and puts
+            every call in one inbox. We set it all up for you.
           </p>
           <div className="fp-cta-row">
-            <a href="#demo" className="fp-btn fp-btn-white">
-              Book a demo
+            <a href="#start" className="fp-btn fp-btn-white">
+              Get started
             </a>
             <a href="#how" className="fp-text-link">
               See how it works
@@ -52,7 +53,7 @@ export function Hero() {
         </div>
 
         <p className="fp-rail-foot">
-          Clinics, home services, salons, med spas, auto shops and professional offices.
+          Home services, clinics, salons, med spas, auto shops and professional offices.
         </p>
       </header>
 
@@ -60,13 +61,13 @@ export function Hero() {
         <div className="fp-stage-inner">
           <nav className="fp-nav" aria-label="Main">
             <a href="#how">How it works</a>
-            <a href="#hub">The hub</a>
-            <a href="#pricing">Pricing</a>
+            <a href="#pricing">Price</a>
+            <a href="#questions">Questions</a>
             <Link href={CLIENT_LOGIN_HREF} className="fp-nav-login">
               Client login
             </Link>
-            <a href="#demo" className="fp-btn fp-btn-blue fp-btn-sm">
-              Book a demo
+            <a href="#start" className="fp-btn fp-btn-blue fp-btn-sm">
+              Get started
             </a>
           </nav>
           <HubDemo />

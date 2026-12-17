@@ -11,11 +11,11 @@ export function TopBar() {
         </Link>
         <nav className="fp-topbar-links" aria-label="Main">
           <Link href="/#how">How it works</Link>
-          <Link href="/#hub">The hub</Link>
-          <Link href="/#pricing">Pricing</Link>
+          <Link href="/#pricing">Price</Link>
+          <Link href="/#questions">Questions</Link>
           <Link href={CLIENT_LOGIN_HREF}>Client login</Link>
-          <Link href="/#demo" className="fp-btn fp-btn-white fp-btn-sm">
-            Book a demo
+          <Link href="/#start" className="fp-btn fp-btn-white fp-btn-sm">
+            Get started
           </Link>
         </nav>
       </div>
@@ -32,12 +32,13 @@ export function SiteFooter() {
             <div className="fp-logo">
               FlowFront <span>AI</span>
             </div>
-            <p>AI receptionist and call hub for businesses that book by phone.</p>
+            <p>An AI receptionist and one inbox for every call, for businesses that book by phone.</p>
           </div>
           <nav className="fp-footer-links" aria-label="Footer">
             <Link href="/#how">How it works</Link>
-            <Link href="/#hub">The hub</Link>
-            <Link href="/#pricing">Pricing</Link>
+            <Link href="/#pricing">Price</Link>
+            <Link href="/#questions">Questions</Link>
+            <Link href="/#start">Get started</Link>
             <Link href={CLIENT_LOGIN_HREF} className="fp-footer-login">
               Client login
             </Link>
